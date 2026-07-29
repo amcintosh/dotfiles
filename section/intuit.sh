@@ -5,7 +5,19 @@ then
     export M1_HOME="/usr/local/Cellar/maven/3.9.1"
     export PATH="${M1_HOME}/bin:${PATH}"
 
-    export NODE_EXTRA_CA_CERTS=$DOTFILES_DIR/ssl/netskope.pem
+    #export NODE_EXTRA_CA_CERTS=$DOTFILES_DIR/ssl/netskope.pem
+    export CURL_CA_BUNDLE=$DOTFILES_DIR/ssl/ZscalerRootCertificate.crt
+    export NODE_EXTRA_CA_CERTS=$DOTFILES_DIR/ssl/ZscalerRootCertificate.crt
+    export SSL_CERT_FILE=$DOTFILES_DIR/ssl/ZscalerRootCertificate.crt
+    export REQUESTS_CA_BUNDLE=$DOTFILES_DIR/ssl/ZscalerRootCertificate.crt
+    export PIP_TRUSTED_HOSTS="pypi.org files.pythonhosted.org pypi.python.org"
+
+    # ZIA-CERT-STORE-MANAGED profile.d sourcing
+    if [ -d /etc/profile.d ]; then
+    for _zia_f in /etc/profile.d/*.sh; do [ -f "$_zia_f" ] && . "$_zia_f"; done
+    unset _zia_f
+    fi
+    # ZIA-CERT-STORE-MANAGED-END
 
     # TTO Tomcat
     export JAVA_HOME=`/usr/libexec/java_home -v 25`
