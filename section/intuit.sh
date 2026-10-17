@@ -5,19 +5,21 @@ then
     export M1_HOME="/usr/local/Cellar/maven/3.9.1"
     export PATH="${M1_HOME}/bin:${PATH}"
 
-    #export NODE_EXTRA_CA_CERTS=$DOTFILES_DIR/ssl/netskope.pem
-    export CURL_CA_BUNDLE=$DOTFILES_DIR/ssl/ZscalerRootCertificate.crt
-    export NODE_EXTRA_CA_CERTS=$DOTFILES_DIR/ssl/ZscalerRootCertificate.crt
-    export SSL_CERT_FILE=$DOTFILES_DIR/ssl/ZscalerRootCertificate.crt
-    export REQUESTS_CA_BUNDLE=$DOTFILES_DIR/ssl/ZscalerRootCertificate.crt
-    export PIP_TRUSTED_HOSTS="pypi.org files.pythonhosted.org pypi.python.org"
-
     # ZIA-CERT-STORE-MANAGED profile.d sourcing
     if [ -d /etc/profile.d ]; then
     for _zia_f in /etc/profile.d/*.sh; do [ -f "$_zia_f" ] && . "$_zia_f"; done
     unset _zia_f
     fi
     # ZIA-CERT-STORE-MANAGED-END
+
+    # export NODE_EXTRA_CA_CERTS=$DOTFILES_DIR/ssl/netskope.pem
+    # --- Custom SSL cert overrides (must be AFTER the ZIA block above) ---
+    export SSL_CERT_FILE="$DOTFILES_DIR/ssl/zscaler-ca-bundle.pem"
+    export REQUESTS_CA_BUNDLE="$DOTFILES_DIR/ssl/zscaler-ca-bundle.pem"
+    export CURL_CA_BUNDLE="$DOTFILES_DIR/ssl/combined-ca-bundle.pem"
+    export NODE_EXTRA_CA_CERTS="$DOTFILES_DIR/ssl/zscaler-ca-bundle.pem"
+    # export PIP_TRUSTED_HOSTS="pypi.org files.pythonhosted.org pypi.python.org"
+    export CARGO_HTTP_CAINFO="/etc/ssl/certs/ca-bundle.pem"
 
     # TTO Tomcat
     export JAVA_HOME=`/usr/libexec/java_home -v 25`
@@ -29,6 +31,7 @@ then
     alias claude-commit="$HOME/work/tools/claude-commit/bin/claude-commit --copy"
     alias ccc="$HOME/work/tools/claude-commit/bin/claude-commit --commit"
     alias ct="$DOTFILES_DIR/bin/claude_startup.sh"
+    alias ctd="$DOTFILES_DIR/bin/claude_startup.sh -d"
     alias plan="cd $HOME/work/docs/plans; $DOTFILES_DIR/bin/claude_startup.sh"
     alias hsx="$HOME/Personal/hsx-cli/.venv/bin/hsx"
     alias kanban="$HOME/.local/bin/kanban-tui"

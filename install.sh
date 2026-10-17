@@ -4,6 +4,7 @@ then
   echo "Setup 'intuit'"
   EMAIL='andrew_mcintosh@intuit.com'
   SIGNINGKEY='3C02F195081B7DC9'
+  IS_INTUIT=true
 else
   echo "Defaulting to 'personal'"
   EMAIL='nacho.vonkickbutt@gmail.com'
@@ -69,6 +70,14 @@ then
 else
     sed -i "s/EMAIL/$EMAIL/g" "$DOTFILES_DIR/config/gitconfig"
     sed -i "s/SIGNINGKEY/$SIGNINGKEY/g" "$DOTFILES_DIR/config/gitconfig"
+fi
+if [ "$IS_INTUIT" = true ] ;
+then
+    cat >> "$DOTFILES_DIR/config/gitconfig" <<'EOF'
+[http]
+	postBuffer = 524288000
+	sslCAInfo = /etc/ssl/zscaler/combined-ca-bundle.pem
+EOF
 fi
 mkdir -p git_completion
 curl -o git_completion/git-completion.bash https://raw.githubusercontent.com/git/git/master/contrib/completion/git-completion.bash

@@ -601,7 +601,7 @@ format = "via [$symbol($version )]($style)"
 version_format = "v${raw}"
 symbol = "🅶 "
 style = "bold bright-cyan"
-disabled = false
+disabled = true
 recursive = false
 detect_extensions = [
     "gradle",
