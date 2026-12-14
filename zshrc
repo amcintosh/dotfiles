@@ -26,5 +26,11 @@ done
 # Include autosuggestsion
 source $HOME/.config/zsh-autosuggestions/zsh-autosuggestions.zsh
 
-eval "$(starship init zsh)"
-eval "$(thefuck --alias)"
+export PS1="%{$(tput setaf 1)%}[%{$(tput setaf 2)%}%n%{$(tput setaf 5)%}@%{$(tput setaf 4)%}%m %{$(tput setaf 5)%}%~%{$(tput setaf 1)%}]%{$(tput setaf 7)%}"'%(!.#.$) '"%{$(tput sgr0)%}"
+
+if command -v starship >/dev/null 2>&1; then
+    eval "$(starship init zsh)"
+fi
+if command -v thefuck >/dev/null 2>&1; then
+    eval "$(thefuck --alias)"
+fi

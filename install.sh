@@ -104,8 +104,9 @@ done
 mkdir -p $HOME/.config
 
 # Clone zsh autosuggestions
-git clone --depth=1 https://github.com/zsh-users/zsh-autosuggestions $HOME/.config/zsh-autosuggestions
-
+if [ ! -d "$HOME/.config/zsh-autosuggestions" ]; then
+    git clone --depth=1 https://github.com/zsh-users/zsh-autosuggestions $HOME/.config/zsh-autosuggestions
+fi
 
 ##
 # Install other config files that don't just live in ~/
