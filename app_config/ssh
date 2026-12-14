@@ -1,10 +1,10 @@
 Include config_intuit
 
 Host *
-  UseKeychain yes
   IgnoreUnknown UseKeychain
+  UseKeychain yes
   AddKeysToAgent yes
-  IdentityFile ~/.ssh/id_ed25519
+  IdentityFile ~/.ssh/id_ecdsa
 
 Host amcintosh.net
   User andrew
@@ -12,6 +12,10 @@ Host amcintosh.net
 Host dev.amcintosh.net
   User andrew
   Port 2222
+
+Host caracalla
+  Hostname 192.168.0.38
+  User andrew
 
 Host pi
   HostName 192.168.0.16
