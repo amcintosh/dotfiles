@@ -32,7 +32,9 @@ disabled = true
 disabled = true
 
 [git_branch]
-truncation_length = 10
+symbol = ""
+style = "bold purple"
+truncation_length = 9223372036854775807
 ignore_remotes = []
 
 [git_status]
