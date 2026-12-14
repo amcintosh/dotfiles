@@ -44,6 +44,9 @@ style = "bold blue"
 [maven]
 detect_folders = [".mvn"]
 
+[nodejs]
+symbol = "🦠 "
+
 [python]
 detect_extensions = [
     "ipynb",
