@@ -4,6 +4,8 @@ if [[ -d "$HOME/.rd/bin" ]]; then
 fi
 
 if [[ -x $(command -v podman) ]]; then
+	export DOCKER_HOST=unix:///run/user/$(id -u)/podman/podman.sock
+
     alias docker='podman'
 fi
 
