@@ -40,7 +40,8 @@ ignore_remotes = []
 
 [git_status]
 style = "bold purple"
-stashed = ""
+stashed = "$"
+untracked = ""
 
 [gradle]
 format = "[$symbol]($style)"
@@ -52,6 +53,7 @@ format = "$ssh_symbol[$hostname]($style) "
 style = "bold blue"
 
 [java]
+symbol = "☕️ "
 style = "bold red"
 
 [maven]
